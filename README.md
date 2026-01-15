@@ -23,7 +23,7 @@ LANGSMITH_API_KEY=your-key
 langgraph dev
 ```
 
-Open Studio and select graph from dropdown: `standard` or `demo`
+Open Studio and select graph from dropdown in the top left: `standard` or `demo`
 
 ## Standard Graph
 
@@ -34,25 +34,3 @@ Open Studio and select graph from dropdown: `standard` or `demo`
 
 <!-- TODO: Add screenshot -->
 ![Demo Mode](screenshots/demo-mode.png)
-
-## How It Works
-
-**Standard mode** — one node handles all tools:
-```python
-g.add_node("tools", ToolNode(TOOLS))
-g.add_conditional_edges("agent", tools_condition)
-```
-
-**Demo mode** — each tool is its own node:
-```python
-for t in TOOLS:
-    g.add_node(f"{t.name}_tool", ToolNode([t]))
-
-def route(state):
-    # Route to specific tool node based on LLM's tool call
-    return [f"{call['name']}_tool" for call in tool_calls]
-
-g.add_conditional_edges("agent", route, [...])
-```
-
-The key insight: `ToolNode([single_tool])` works just as well as `ToolNode([all_tools])`. The only extra work is custom routing to dispatch to the right node.

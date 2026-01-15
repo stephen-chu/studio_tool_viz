@@ -5,17 +5,10 @@ Exports two graphs:
 - graph_standard: Single "tools" node
 - graph_demo: Individual tool nodes visible in graph
 """
-from typing import Annotated
-from typing_extensions import TypedDict
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
-from langgraph.graph import StateGraph, START, END
-from langgraph.graph.message import add_messages
+from langgraph.graph import StateGraph, START, END, MessagesState
 from langgraph.prebuilt import ToolNode, tools_condition
-
-# State just holds the conversation messages
-class State(TypedDict):
-    messages: Annotated[list, add_messages]
 
 # Define some example tools
 @tool
@@ -44,7 +37,7 @@ def agent(state, config):
 
 # --- Standard mode: single tools node ---
 def build_standard():
-    g = StateGraph(State)
+    g = StateGraph(MessagesState)
     g.add_node("agent", agent)
     g.add_node("tools", ToolNode(TOOLS))
     g.add_edge(START, "agent")
@@ -54,7 +47,7 @@ def build_standard():
 
 # --- Demo mode: individual tool nodes ---
 def build_demo():
-    g = StateGraph(State)
+    g = StateGraph(MessagesState)
     g.add_node("agent", agent)
 
     # Add each tool as its own visible node
