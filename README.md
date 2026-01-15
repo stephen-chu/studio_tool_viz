@@ -28,9 +28,9 @@ Open Studio and select graph from dropdown in the top left: `standard` or `demo`
 ## Standard Graph
 
 <!-- TODO: Add screenshot -->
-![Standard Mode](screenshots/standard-mode.png)
+![Standard Mode](screenshots/standard_mode.png)
 
 ## Demo Graph
 
 <!-- TODO: Add screenshot -->
-![Demo Mode](screenshots/demo-mode.png)
+![Demo Mode](screenshots/demo_mode.png)
